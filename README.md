@@ -11,9 +11,12 @@
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 
-🔗 **Live app:** https://mortgage-doc-assistant.vercel.app  ·  API docs: https://mortgage-doc-assistant.onrender.com/docs
+🔗 **Live app (v2, React + FastAPI):** https://mortgage-doc-assistant.vercel.app
+🔗 **Live prototype (v1, Streamlit):** https://mortgage-doc-assistant.streamlit.app/
+📄 **API docs:** https://mortgage-doc-assistant.onrender.com/docs
 
-*First question may take ~30–60 seconds while the free backend server wakes up.*
+*The first question on v2 may take ~30–60 seconds while the free backend server wakes up.*
+
 
 ## Versions
 
