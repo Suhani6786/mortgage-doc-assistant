@@ -4,6 +4,7 @@ from rag import answer
 st.set_page_config(page_title="Mortgage Doc Assistant", page_icon="🏠")
 st.title("🏠 Mortgage Doc Assistant")
 st.caption("Answers come only from the CFPB *Your Home Loan Toolkit*, with page citations.")
+st.info("Demo only: please do not enter personal or financial information.")
 
 # ---------- Sidebar ----------
 EXAMPLES = [
