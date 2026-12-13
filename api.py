@@ -1,4 +1,5 @@
 from typing import Literal
+import joblib
 from bson.errors import InvalidId
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,6 +15,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+topic_model = joblib.load("models/topic_model.joblib")
+
+
+def predict_topic(question):
+    probs = topic_model.predict_proba([question])[0]
+    best = probs.argmax()
+    return topic_model.classes_[best], round(float(probs[best]), 2)
 
 
 class Question(BaseModel):
@@ -32,13 +41,15 @@ def health():
 
 @app.post("/ask")
 def ask(q: Question):
+    topic, topic_confidence = predict_topic(q.question)
     text, results = answer(q.question)
     sources = [
         {"page": c["page"], "text": c["text"][:300], "score": round(s, 2)}
         for s, c in results
     ]
-    chat_id = save_chat(q.question, text, sources)
-    return {"id": chat_id, "question": q.question, "answer": text, "sources": sources}
+    chat_id = save_chat(q.question, text, sources, topic)
+    return {"id": chat_id, "question": q.question, "answer": text,
+            "topic": topic, "topic_confidence": topic_confidence, "sources": sources}
 
 
 @app.post("/feedback")

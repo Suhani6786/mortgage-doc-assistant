@@ -11,12 +11,13 @@ db = client["mortgage_assistant"]
 chats = db["chats"]
 
 
-def save_chat(question, answer, sources):
+def save_chat(question, answer, sources, topic=None):
     """Save one question + answer. Returns its ID."""
     doc = {
         "question": question,
         "answer": answer,
         "pages": [s["page"] for s in sources],
+        "topic": topic,
         "feedback": None,
         "created_at": datetime.now(timezone.utc),
     }
@@ -38,6 +39,7 @@ def recent_chats(limit=10):
         "id": str(d["_id"]),
         "question": d["question"],
         "answer": d["answer"],
+        "topic": d.get("topic"),
         "feedback": d.get("feedback"),
         "created_at": d["created_at"].isoformat(),
     } for d in docs]
