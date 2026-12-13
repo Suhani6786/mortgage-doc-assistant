@@ -11,13 +11,15 @@
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 
-🔗 **Live prototype (v1, Streamlit):** https://mortgage-doc-assistant.streamlit.app/
+🔗 **Live app:** https://mortgage-doc-assistant.vercel.app  ·  API docs: https://mortgage-doc-assistant.onrender.com/docs
+
+*First question may take ~30–60 seconds while the free backend server wakes up.*
 
 ## Versions
 
 | Version | What it is | Run |
 |---|---|---|
-| **v2 (current)** | React + FastAPI + MongoDB + ML topic classifier | see "Run it locally" |
+| **v2 (current)** | React + FastAPI + MongoDB + ML topic classifier | [live app](https://mortgage-doc-assistant.vercel.app) |
 | **v1 prototype** | Single-file Streamlit app used to validate the RAG approach | `streamlit run app.py` · [live demo](https://mortgage-doc-assistant.streamlit.app/) |
 
 ![React UI](docs/screenshot.png)
@@ -89,6 +91,7 @@ flowchart LR
 | Database | MongoDB Atlas, PyMongo | Chat history, topics, feedback |
 | Ingestion | pypdf | PDF text extraction and chunking |
 | Prototype | Streamlit | v1 single-file demo |
+| Hosting | Vercel (frontend), Render (backend) | Live deployment |
 
 ---
 
@@ -202,7 +205,6 @@ The chunks, embeddings, and trained model are included. To rebuild them: `python
 - **One source document.** Next: support other public homebuyer guides.
 - **Small evaluation sets.** 10 RAG questions and 84 classifier examples show the approach works but don't prove reliability. Next: expand both and use stored feedback to find failures.
 - **In-memory vector search.** Fine for 90 chunks; a vector database (e.g. ChromaDB) would be needed for larger document sets.
-- **Deployment.** The React + FastAPI version currently runs locally; next is hosting the backend (Render) and frontend (Vercel).
 
 ---
 
