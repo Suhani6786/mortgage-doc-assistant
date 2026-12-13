@@ -14,6 +14,13 @@
 
 🔗 **Live prototype (v1, Streamlit):** https://mortgage-doc-assistant.streamlit.app/
 
+## Versions
+
+| Version | What it is | Run |
+|---|---|---|
+| **v2 (current)** | React + FastAPI + MongoDB + ML topic classifier | see "Run it locally" |
+| **v1 prototype** | Single-file Streamlit app used to validate the RAG approach | `streamlit run app.py` · [live demo](https://mortgage-doc-assistant.streamlit.app/) |
+
 ![React UI](docs/screenshot.png)
 
 ---
