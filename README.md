@@ -1,4 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/36274910/README.1.md)
 
 # 🏠 Mortgage Doc Assistant
 
