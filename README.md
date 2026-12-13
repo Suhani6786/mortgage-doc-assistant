@@ -1,6 +1,8 @@
 cat > README.md << 'EOF'
 # 🏠 Mortgage Doc Assistant
 
+**🔗 Live demo: https://mortgage-doc-assistant.streamlit.app/**
+
 A RAG (Retrieval-Augmented Generation) chatbot that answers home-loan questions
 using **only** the CFPB *Your Home Loan Toolkit*, the booklet lenders give to
 homebuyers. Every answer cites the page it came from, and questions that
